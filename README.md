@@ -70,7 +70,7 @@ Sample records: the facts in each record are published with their sources cited 
 
 ## Maintainer
 
-RELTO (relto.app) — AI virtual staging that doesn't change the house, and the research program behind The Staging Report. Issues and corrections are welcome; a correction with a primary source is the fastest way to get a record changed.
+RELTO (relto.app) — AI virtual staging with built-in structural verification, and the research program behind The Staging Report. Issues and corrections are welcome; a correction with a primary source is the fastest way to get a record changed.
 
 ## Limitations, stated plainly
 
