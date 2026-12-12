@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "relto": {
+      "httpUrl": "https://relto.app/api/mcp",
+      "includeTools": [
+        "check_board_rule"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "relto-mls-rules",
+  "version": "0.1.0",
+  "mcpServers": {
+    "relto": {
+      "httpUrl": "https://relto.app/api/mcp",
+      "includeTools": [
+        "check_board_rule"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "relto": {
+      "url": "https://relto.app/api/mcp",
+      "type": "streamableHttp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

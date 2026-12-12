@@ -1,0 +1,101 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "RELTO MLS photo rule lookup",
+    "version": "1.0.0",
+    "description": "Read-only board lookup example. The upstream URL is a shared MCP transport. Enforce a method allowlist before proxying."
+  },
+  "servers": [
+    {
+      "url": "https://relto.app"
+    }
+  ],
+  "paths": {
+    "/api/mcp": {
+      "post": {
+        "operationId": "checkBoardRule",
+        "summary": "Read a board policy",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method",
+                  "id",
+                  "params"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "tools/call"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "params": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "arguments"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "enum": [
+                          "check_board_rule"
+                        ]
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "required": [
+                          "board_name"
+                        ],
+                        "properties": {
+                          "board_name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 150
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {
+                  "name": "check_board_rule",
+                  "arguments": {
+                    "board_name": "Canopy MLS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC envelope. Check errors and review flags before use."
+          }
+        }
+      }
+    }
+  }
+}

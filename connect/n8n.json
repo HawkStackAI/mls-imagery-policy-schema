@@ -1,0 +1,87 @@
+{
+  "name": "RELTO | Catch missing labels and originals before listing review",
+  "active": false,
+  "nodes": [
+    {
+      "id": "09162ee7-5211-4326-a253-8fa7f496dcab",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "d1f5075d-783d-4951-9082-6fa8b0fd25e9",
+      "name": "Set board_name in JSON body",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://relto.app/api/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"check_board_rule\",\"arguments\":{\"board_name\":\"Canopy MLS\"}}}",
+        "options": {
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "id": "194fdad4-96f6-4aa2-af42-f41051e00b47",
+      "name": "Review Canopy MLS export",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const rpc=$input.first().json,board='canopy-mls',label='no',original='no'\nconst textReply=rpc.result?.content?.[0]?.text\nif(rpc.error || rpc.result?.isError || !textReply?.includes('Policy answer (JSON):')) throw Error('Review response')\nconst data=JSON.parse(textReply.split('Policy answer (JSON):').pop())\n// Pure, offline checklist for validated policy records. Never approves publication.\nconst placements = new Map([\n  ['on_image', 'On the photo'], ['adjacent_to_image', 'Beside the photo'],\n  ['public_remarks', 'Public remarks'], ['private_remarks', 'Private remarks'],\n  ['photo_description', 'Photo description'],\n  ['link_url_or_qr_to_original', 'Link or QR code to the original']\n])\nconst text = value => typeof value === 'string' && value.trim() !== ''\n\nfunction planExport(record, boardId, draft = {}) {\n  const stop = (reason, details = []) => ({route:'review', reasons:[reason, ...details], steps:[]})\n  if (!text(boardId) || record?.board?.id !== boardId) return stop('Verify destination MLS')\n  if (record.status === 'superseded') return stop('Retrieve the current record', [record.supersededBy].filter(text))\n  const conflicts = Array.isArray(record.conflicts) ? record.conflicts.filter(text) : []\n  if (record.status === 'conflicting' || conflicts.length) return stop('Resolve conflicting sources', conflicts)\n  if (record.status !== 'confirmed' || record.confirmation?.status !== 'confirmed') {\n    return stop('No confirmed rule for this destination')\n  }\n  if (record.schemaVersion !== '0.1.0' || !Array.isArray(record.sources) || !record.sources.length ||\n      record.sources.some(s => !text(s?.citation)) || record.exceptions?.length ||\n      record.supersededBy || (record.conflicts != null && !Array.isArray(record.conflicts))) {\n    return stop('Review policy version, exceptions and sources')\n  }\n  const r = record.requirements\n  if (!r || ![true,false].includes(r.disclosureRequired) || !Array.isArray(r.placement) ||\n      !['unknown','permitted','prohibited'].includes(r.onImageText) ||\n      ![true,false,'unknown'].includes(r.originalImageRequired) ||\n      r.placement.some(p => !placements.has(p)) ||\n      r.disclosureRequired !== Boolean(r.placement.length) ||\n      (r.placement.includes('on_image') && r.onImageText === 'prohibited')) {\n    return stop('Resolve missing or inconsistent instructions')\n  }\n  if (!draft || typeof draft.onImage !== 'boolean' || typeof draft.original !== 'boolean') {\n    return stop('Declare whether the draft has on-image text and an original photo')\n  }\n  const fixes = [], questions = []\n  if (draft.onImage && r.onImageText === 'prohibited') fixes.push('Remove text from the photo')\n  if (!draft.onImage && r.placement.includes('on_image')) fixes.push('On-image disclosure missing')\n  if (draft.onImage && r.onImageText === 'unknown') questions.push('Confirm permission for on-image text')\n  if (r.originalImageRequired === true && !draft.original) fixes.push('Original photo missing')\n  if (r.originalImageRequired === 'unknown') questions.push('Confirm the original-photo requirement')\n  const steps = r.placement.map(p => placements.get(p))\n  if (text(r.placementDetail)) steps.push(r.placementDetail)\n  if (r.onImageText === 'prohibited') steps.push('Do not place disclosure text on the photo')\n  if (r.originalImageRequired === true) steps.push('Include the original photo')\n  return {\n    route: fixes.length ? 'fix' : questions.length ? 'review' : 'check_listing',\n    reasons: [...fixes, ...questions], steps\n  }\n}\nif(data.candidates?.length || !data.policy_snapshot_id) return [{json:{route:'review',reason:'Verify destination and snapshot'}}]\nconst result=planExport(data.record,board,{onImage:label==='yes',original:original==='yes'})\nreturn [{json:{route:result.route,reason:result.reasons.join('\\n'),steps:result.steps.join('\\n'),snapshot:data.policy_snapshot_id,sources:JSON.stringify(data.record?.sources || [])}}]"
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Set board_name in JSON body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set board_name in JSON body": {
+      "main": [
+        [
+          {
+            "node": "Review Canopy MLS export",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

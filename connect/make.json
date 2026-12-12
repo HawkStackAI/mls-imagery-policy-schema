@@ -1,0 +1,44 @@
+{
+  "name": "RELTO MLS photo rules lookup",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://relto.app/api/mcp",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"check_board_rule\",\"arguments\":{\"board_name\":\"Canopy MLS\"}}}",
+        "parseResponse": true,
+        "followRedirect": false,
+        "rejectUnauthorized": true,
+        "timeout": "20"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "confidential": true
+    }
+  }
+}
