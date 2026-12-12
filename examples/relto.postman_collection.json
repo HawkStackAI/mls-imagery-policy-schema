@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "RELTO MLS photo rules",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "board",
+      "value": "Canopy MLS"
+    }
+  ],
+  "item": [
+    {
+      "name": "Read board policy",
+      "request": {
+        "method": "POST",
+        "url": "https://relto.app/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"check_board_rule\",\"arguments\":{\"board_name\":\"{{board}}\"}}}"
+        }
+      }
+    }
+  ]
+}

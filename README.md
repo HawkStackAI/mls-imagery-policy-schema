@@ -2,7 +2,19 @@
 
 An open specification for representing real estate imagery policies, virtual staging disclosures and image alteration requirements in machine-readable form.
 
-Developed and maintained by RELTO.
+Developed and maintained by [RELTO](https://relto.app/developers/mcp).
+
+## Try a live MLS photo rule
+
+[Developer quick start](docs/quickstart.md) • [Node.js](docs/quickstart.md#javascript-sdk-and-cli) • [Python](docs/quickstart.md#python-mls-policy-library) • [MCP and agents](docs/quickstart.md#mcp-server-and-ai-coding-agents) • [n8n](examples/n8n.json) • [Postman](examples/relto.postman_collection.json)
+
+Run a read-only lookup from a checkout with Node 20+. No account, API key or photo required.
+
+```sh
+node clients/cli.mjs "Canopy MLS"
+```
+
+Compare the returned board to your listing destination. A review flag stops the workflow. A successful lookup alone cannot approve publication. For offline development use the fixtures below.
 
 This is not an official MLS or RESO standard, and nothing here implies adoption or endorsement by any MLS, association, or standards body. It is a working format published by its originating maintainer so that adoption, if it comes, is earned by usefulness.
 
@@ -70,7 +82,7 @@ Sample records: the facts in each record are published with their sources cited 
 
 ## Maintainer
 
-RELTO (relto.app) — AI virtual staging with built-in structural verification, and the research program behind The Staging Report. Issues and corrections are welcome; a correction with a primary source is the fastest way to get a record changed.
+RELTO maintains MLS photo policy records and the research program behind The Staging Report. Issues and corrections are welcome; a correction with a primary source is the fastest way to get a record changed.
 
 ## Limitations, stated plainly
 

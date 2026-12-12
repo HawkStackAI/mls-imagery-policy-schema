@@ -1,0 +1,15 @@
+{
+  "name": "relto-mls-rules",
+  "version": "0.2.0",
+  "description": "Keyless MLS photo policy lookup for virtual staging integrations",
+  "license": "Apache-2.0",
+  "repository": "github:HawkStackAI/mls-imagery-policy-schema",
+  "homepage": "https://relto.app/developers/mcp",
+  "keywords": ["mls","virtual-staging","real-estate","disclosure","mcp"],
+  "type": "module",
+  "exports": {".": {"types":"./clients/index.d.ts","import":"./clients/index.mjs"}},
+  "bin": {"relto-rules":"./clients/cli.mjs"},
+  "files": ["clients/*.mjs","clients/index.d.ts","schema","LICENSE"],
+  "engines": {"node":">=20"},
+  "scripts": {"test":"node --test fixtures/client.test.mjs"}
+}

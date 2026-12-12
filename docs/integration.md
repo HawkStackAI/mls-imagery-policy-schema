@@ -1,5 +1,7 @@
 # Integration and the maintained policy feed
 
+Start with the [keyless API examples](quickstart.md) for individual lookups.
+
 ## What this repository gives you
 
 The format, a validator, a reference consumer, and five sample records. Enough to build against, evaluate the approach, and handle the boards in `samples/` today.

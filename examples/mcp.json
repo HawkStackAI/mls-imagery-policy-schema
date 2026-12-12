@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "relto": {
+      "type": "http",
+      "url": "https://relto.app/api/mcp"
+    }
+  }
+}

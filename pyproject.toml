@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "relto-mls-rules"
+version = "0.2.0"
+description = "Keyless MLS photo policy lookup for virtual staging integrations"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+[project.urls]
+Homepage = "https://relto.app/developers/mcp"
+Repository = "https://github.com/HawkStackAI/mls-imagery-policy-schema"
+[tool.setuptools]
+py-modules = ["relto_rules"]
