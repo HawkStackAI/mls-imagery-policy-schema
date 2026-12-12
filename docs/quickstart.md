@@ -85,3 +85,26 @@ export function inspectDraft(lookupResult, destinationId, draft, validateRecord)
 ```
 
 Use a boolean validator for [the policy schema](../schema/policy-record.schema.json). Display all reasons and steps. For `fix`, correct the draft and rerun. For `review`, resolve uncertainty with the MLS or fetch a replacement for a superseded record. For `check_listing`, verify the remaining placement, wording, sources and effective date before release. The helper does not examine images, read listing fields or approve publication.
+
+## Direct downloads
+
+The [RELTO package page](https://hawkstackai.github.io/relto/packages/) hosts both packages and [SHA-256 checksums](https://hawkstackai.github.io/relto/packages/SHA256SUMS.txt). Use the URL for npm or the dedicated index for pip. Keep the index scoped to this command.
+
+```sh
+npm install --ignore-scripts https://hawkstackai.github.io/relto/packages/relto-mls-rules-0.3.0.tgz
+npx --no-install relto-rules "Bright MLS"
+```
+
+```sh
+python -m pip install --no-deps --index-url https://hawkstackai.github.io/relto/packages/simple/ relto-mls-rules==0.2.0
+python -c "from relto_rules import lookup; print(lookup('CRMLS'))"
+```
+
+[Open a two-board notebook in Colab](https://colab.research.google.com/github/HawkStackAI/hawkstackai.github.io/blob/main/relto/packages/rules.ipynb) or [download it for Jupyter](https://hawkstackai.github.io/relto/packages/rules.ipynb). Only the board names go to the lookup endpoint.
+
+Use these pinned jsDelivr URLs for integrations. The browser module evaluates a validated record locally. Make live queries server-side.
+
+- [JavaScript export checklist](https://cdn.jsdelivr.net/gh/HawkStackAI/mls-imagery-policy-schema@4208b017ec87349c877c08590ebabd393cd16622/clients/export.mjs)
+- [JSON Schema](https://cdn.jsdelivr.net/gh/HawkStackAI/mls-imagery-policy-schema@4208b017ec87349c877c08590ebabd393cd16622/schema/policy-record.schema.json)
+- [n8n import URL](https://cdn.jsdelivr.net/gh/HawkStackAI/mls-imagery-policy-schema@4208b017ec87349c877c08590ebabd393cd16622/examples/n8n.json)
+- [Postman collection URL](https://cdn.jsdelivr.net/gh/HawkStackAI/mls-imagery-policy-schema@4208b017ec87349c877c08590ebabd393cd16622/examples/relto.postman_collection.json)

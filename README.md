@@ -6,6 +6,8 @@ Developed and maintained by [RELTO](https://relto.app/developers/mcp).
 
 [Try the interactive MLS export checklist](https://hawkstackai.github.io/relto/) · [Add the JavaScript helper](docs/quickstart.md#draft-export-checklist)
 
+[Install Node.js or Python](https://hawkstackai.github.io/relto/packages/) · [Open in Colab](https://colab.research.google.com/github/HawkStackAI/hawkstackai.github.io/blob/main/relto/packages/rules.ipynb) · [CDN and workflow imports](docs/quickstart.md#direct-downloads)
+
 ## Connect your coding agent
 
 [Install in Cursor](https://cursor.com/install-mcp?name=relto&config=eyJ1cmwiOiJodHRwczovL3JlbHRvLmFwcC9hcGkvbWNwIn0%3D) · [VS Code configuration](examples/mcp.json) · [Setup and privacy](plugins/relto/README.md)
