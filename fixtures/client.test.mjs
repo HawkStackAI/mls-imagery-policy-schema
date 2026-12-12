@@ -50,3 +50,10 @@ test('keeps board-specific placement detail and unknown requirements',()=>{
   assert.ok(p.steps.includes(r.requirements.placementDetail))
   assert.equal(p.route,'review')
 })
+
+test('HAR furniture staging uses the description even without a watermark',()=>{
+  const result=planExport(read('samples/har'),'har',{onImage:false,original:false})
+  assert.equal(result.route,'check_listing')
+  assert.ok(result.steps.includes('Photo description'))
+  assert.ok(!result.steps.includes('On the photo'))
+})

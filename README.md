@@ -10,6 +10,8 @@ Developed and maintained by [RELTO](https://relto.app/developers/mcp).
 
 [Photography and staging integrations](connect/README.md) · [Lightroom, WordPress and automation downloads](https://hawkstackai.github.io/relto/connect/)
 
+[Monitor policy changes](docs/monitor.md) · [Reproduce the four-board study](https://hawkstackai.github.io/relto/research/2026-q4/)
+
 ## Connect your coding agent
 
 [Install in Cursor](https://cursor.com/install-mcp?name=relto&config=eyJ1cmwiOiJodHRwczovL3JlbHRvLmFwcC9hcGkvbWNwIn0%3D) · [VS Code configuration](examples/mcp.json) · [Setup and privacy](plugins/relto/README.md)
