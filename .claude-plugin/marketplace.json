@@ -1,0 +1,16 @@
+{
+  "name": "relto-tools",
+  "owner": {
+    "name": "HawkStack AI"
+  },
+  "plugins": [
+    {
+      "name": "relto",
+      "source": "./plugins/relto",
+      "description": "Check MLS photo disclosure rules for virtual staging. Look up placement, original-photo requirements and cited policy records by board."
+    }
+  ],
+  "metadata": {
+    "description": "MLS virtual staging and photo disclosure tools from RELTO."
+  }
+}

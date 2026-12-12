@@ -4,6 +4,27 @@ An open specification for representing real estate imagery policies, virtual sta
 
 Developed and maintained by [RELTO](https://relto.app/developers/mcp).
 
+## Connect your coding agent
+
+[Install in Cursor](https://cursor.com/install-mcp?name=relto&config=eyJ1cmwiOiJodHRwczovL3JlbHRvLmFwcC9hcGkvbWNwIn0%3D) · [VS Code configuration](examples/mcp.json) · [Setup and privacy](plugins/relto/README.md)
+
+**Codex CLI**
+
+```sh
+codex plugin marketplace add HawkStackAI/mls-imagery-policy-schema
+codex plugin add relto@relto-tools
+```
+
+**Claude Code** in an interactive session
+
+```text
+/plugin install relto --marketplace HawkStackAI/mls-imagery-policy-schema
+```
+
+For older Claude Code clients, run `/plugin marketplace add HawkStackAI/mls-imagery-policy-schema` then `/plugin install relto@relto-tools`. Both clients use this repository’s own marketplace. If the plugin is installed, skip separate MCP and skill installation.
+
+**First test** · Ask “Where does Canopy MLS require a virtual staging disclosure? Show the source and snapshot.” Then try an invented board. It should return insufficient information.
+
 ## Try a live MLS photo rule
 
 [Developer quick start](docs/quickstart.md) • [Node.js](docs/quickstart.md#javascript-sdk-and-cli) • [Python](docs/quickstart.md#python-mls-policy-library) • [MCP and agents](docs/quickstart.md#mcp-server-and-ai-coding-agents) • [n8n](examples/n8n.json) • [Postman](examples/relto.postman_collection.json)
