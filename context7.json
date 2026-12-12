@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "RELTO MLS photo rules",
+  "description": "Check US MLS virtual staging disclosure placement and original photo requirements from Node.js, Python and MCP. Includes export checks and staging workflow adapters.",
+  "folders": ["docs", "connect"],
+  "excludeFolders": ["connect/wordpress", "connect/relto.lrplugin"],
+  "rules": [
+    "Send only a board name to check_board_rule. Keep photos and listing data local.",
+    "Check board identity, source status, effective date, placement details and exceptions before drafting.",
+    "Withhold instructions when unresolved. A checklist cannot certify a listing."
+  ]
+}

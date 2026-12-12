@@ -15,6 +15,12 @@
   },
   "sources": [
     {
+      "type": "primary_rulebook",
+      "url": "https://content.harstatic.com/mls/pdf/MLSRules.pdf",
+      "citation": "HRIS MLS Rules, June 8, 2026 revision, Rule 1.25.1, page 9",
+      "retrieved": "2026-12-12"
+    },
+    {
       "type": "board_staff_confirmation",
       "citation": "HAR MLS staff confirmation to the RELTO research program, November 21, 2026: the unaltered original is NOT required next to a virtually staged image; disclosure font and watermark are acceptable",
       "url": null,
@@ -24,10 +30,11 @@
   "requirements": {
     "disclosureRequired": true,
     "placement": [
-      "on_image"
+      "photo_description"
     ],
     "originalImageRequired": false,
-    "onImageText": "permitted"
+    "onImageText": "permitted",
+    "placementDetail": "For furniture or wall decor, disclose staging in the photo description. A watermark is optional. Edits to real property characteristics have separate requirements."
   },
   "confirmation": {
     "status": "confirmed",
