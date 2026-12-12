@@ -63,3 +63,25 @@ No retries are scheduled automatically. On a rate limit or unavailable service, 
 ## Test locally
 
 From the repository root run npm test, python -m unittest fixtures/test_clients.py and python fixtures/run_fixtures.py. Tests use archived fixtures and make no network requests.
+
+## Draft export checklist
+
+[Try eight archived examples in your browser](https://hawkstackai.github.io/relto/). Start with Bright MLS, toggle the photo label, then switch to CRMLS and toggle the original. Download a sample decision as JSON to test your integration.
+
+With the JavaScript package installed above, pass a current, schema-validated policy and the destination ID from your listing system. Keep the draft flags local. A destination mismatch or unresolved policy routes to review.
+
+```js
+import { planExport } from "relto-mls-rules"
+
+export function inspectDraft(lookupResult, destinationId, draft, validateRecord) {
+  if (lookupResult.review || !lookupResult.record || !validateRecord(lookupResult.record)) {
+    return {route: "review", reasons: ["Verify board and policy"], steps: []}
+  }
+  return planExport(lookupResult.record, destinationId, draft)
+}
+// Example inputs for Bright MLS
+// destinationId = "bright-mls"
+// draft = {onImage: true, original: false}
+```
+
+Use a boolean validator for [the policy schema](../schema/policy-record.schema.json). Display all reasons and steps. For `fix`, correct the draft and rerun. For `review`, resolve uncertainty with the MLS or fetch a replacement for a superseded record. For `check_listing`, verify the remaining placement, wording, sources and effective date before release. The helper does not examine images, read listing fields or approve publication.

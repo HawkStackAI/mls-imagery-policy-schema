@@ -20,3 +20,33 @@ test('malformed replies and empty inputs fail closed',async()=>{
   assert.throws(()=>parseLookup(wrap(null)))
   await assert.rejects(lookup(' '))
 })
+
+import {planExport} from '../clients/index.mjs'
+const read = name => JSON.parse(readFileSync(name+'.json'))
+const draft = {onImage:true,original:false}
+test('a photo label is an error on Bright but a missing original is an error on CRMLS',()=>{
+  const bright=read('samples/bright-mls')
+  const result=planExport(bright,bright.board.id,draft)
+  assert.equal(result.route,'fix')
+  assert.ok(result.steps.includes('Private remarks'))
+  assert.match(result.reasons.join(' '),/Remove text/)
+  const cr=read('samples/crmls')
+  assert.deepEqual(planExport(cr,cr.board.id,{onImage:false,original:false}).reasons,['Original photo missing'])
+  assert.equal(planExport(cr,cr.board.id,{onImage:false,original:true}).route,'check_listing')
+})
+test('uncertainty and destination mismatches suppress generated instructions',()=>{
+  for (const id of ['sabor-conflicting','example-unknown','crmls-superseded','invalid-record']) {
+    const r=read('fixtures/'+id)
+    assert.deepEqual(planExport(r,r.board.id,draft).steps,[])
+  }
+  const r=read('samples/bright-mls')
+  assert.deepEqual(planExport(r,'wrong-board',draft).steps,[])
+  r.confirmation.status='unknown'
+  assert.deepEqual(planExport(r,r.board.id,draft).steps,[])
+})
+test('keeps board-specific placement detail and unknown requirements',()=>{
+  const r=read('samples/beaches-mls')
+  const p=planExport(r,r.board.id,{onImage:false,original:true})
+  assert.ok(p.steps.includes(r.requirements.placementDetail))
+  assert.equal(p.route,'review')
+})

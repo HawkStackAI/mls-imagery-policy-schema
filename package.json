@@ -1,6 +1,6 @@
 {
   "name": "relto-mls-rules",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Keyless MLS photo policy lookup for virtual staging integrations",
   "license": "Apache-2.0",
   "repository": "github:HawkStackAI/mls-imagery-policy-schema",

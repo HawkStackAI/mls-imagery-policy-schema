@@ -14,3 +14,9 @@ export interface PolicyLookup {
 }
 export declare function lookup(board:string):Promise<PolicyLookup>
 export declare function parseLookup(response:unknown):PolicyLookup
+export declare function planExport(record: PolicyLookup["record"], boardId: string,
+  draft: {onImage: boolean; original: boolean}): {
+    route: 'review'|'fix'|'check_listing'
+    reasons: string[]
+    steps: string[]
+  }

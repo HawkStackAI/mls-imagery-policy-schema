@@ -4,6 +4,8 @@ An open specification for representing real estate imagery policies, virtual sta
 
 Developed and maintained by [RELTO](https://relto.app/developers/mcp).
 
+[Try the interactive MLS export checklist](https://hawkstackai.github.io/relto/) · [Add the JavaScript helper](docs/quickstart.md#draft-export-checklist)
+
 ## Connect your coding agent
 
 [Install in Cursor](https://cursor.com/install-mcp?name=relto&config=eyJ1cmwiOiJodHRwczovL3JlbHRvLmFwcC9hcGkvbWNwIn0%3D) · [VS Code configuration](examples/mcp.json) · [Setup and privacy](plugins/relto/README.md)
