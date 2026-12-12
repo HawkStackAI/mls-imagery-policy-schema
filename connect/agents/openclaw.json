@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "relto": {
+        "url": "https://relto.app/api/mcp",
+        "transport": "streamable-http"
+      }
+    }
+  }
+}

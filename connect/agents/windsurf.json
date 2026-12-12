@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "relto": {
+      "serverUrl": "https://relto.app/api/mcp"
+    }
+  }
+}

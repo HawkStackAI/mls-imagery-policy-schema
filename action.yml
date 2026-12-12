@@ -1,0 +1,26 @@
+name: RELTO MLS photo export checklist
+description: Flag virtual staging label and original-photo issues before listing review
+branding:
+  icon: camera
+  color: green
+inputs:
+  board:
+    description: Destination board ID, for example bright-mls
+    required: true
+  label:
+    description: Is disclosure text on the photo? Use yes or no.
+    required: true
+  original:
+    description: Is the original photo included? Use yes or no.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DESTINATION: ${{ inputs.board }}
+        LABEL: ${{ inputs.label }}
+        ORIGINAL: ${{ inputs.original }}
+      run: |
+        set -euo pipefail
+        node "$GITHUB_ACTION_PATH/connect/check.mjs" "$DESTINATION" "$LABEL" "$ORIGINAL"

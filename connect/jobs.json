@@ -1,0 +1,51 @@
+[
+  {
+    "vendor": "boxbrownie",
+    "job": "sample-1",
+    "board": "bright-mls",
+    "onImage": true,
+    "original": true
+  },
+  {
+    "vendor": "styldod",
+    "job": "sample-2",
+    "board": "crmls",
+    "onImage": false,
+    "original": false
+  },
+  {
+    "vendor": "reimaginehome",
+    "job": "sample-3",
+    "board": "canopy-mls",
+    "onImage": true,
+    "original": false
+  },
+  {
+    "vendor": "virtual-staging-solutions",
+    "job": "sample-4",
+    "board": "beachesmls",
+    "onImage": false,
+    "original": true
+  },
+  {
+    "vendor": "hdphotohub",
+    "job": "sample-5",
+    "board": "har",
+    "onImage": true,
+    "original": false
+  },
+  {
+    "vendor": "spiro",
+    "job": "sample-6",
+    "board": "bright-mls",
+    "onImage": false,
+    "original": false
+  },
+  {
+    "vendor": "tonomo",
+    "job": "sample-7",
+    "board": "crmls",
+    "onImage": true,
+    "original": true
+  }
+]

@@ -8,6 +8,8 @@ Developed and maintained by [RELTO](https://relto.app/developers/mcp).
 
 [Install Node.js or Python](https://hawkstackai.github.io/relto/packages/) · [Open in Colab](https://colab.research.google.com/github/HawkStackAI/hawkstackai.github.io/blob/main/relto/packages/rules.ipynb) · [CDN and workflow imports](docs/quickstart.md#direct-downloads)
 
+[Photography and staging integrations](connect/README.md) · [Lightroom, WordPress and automation downloads](https://hawkstackai.github.io/relto/connect/)
+
 ## Connect your coding agent
 
 [Install in Cursor](https://cursor.com/install-mcp?name=relto&config=eyJ1cmwiOiJodHRwczovL3JlbHRvLmFwcC9hcGkvbWNwIn0%3D) · [VS Code configuration](examples/mcp.json) · [Setup and privacy](plugins/relto/README.md)
