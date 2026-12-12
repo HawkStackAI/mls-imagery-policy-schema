@@ -1,0 +1,26 @@
+{
+  "name": "relto",
+  "description": "Check MLS photo disclosure rules for virtual staging. Look up placement, original-photo requirements and cited policy records by board.",
+  "version": "1.0.0",
+  "author": {
+    "name": "HawkStack AI"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://relto.app/developers/mcp",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "RELTO MLS photo rules",
+    "shortDescription": "Look up virtual staging and disclosure rules by MLS",
+    "longDescription": "Check MLS photo disclosure rules for virtual staging. Look up placement, original-photo requirements and cited policy records by board.",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Check photo disclosure placement for Canopy MLS.",
+      "What does Bright MLS require for a virtually staged photo?"
+    ],
+    "privacyPolicyURL": "https://relto.app/privacy",
+    "websiteURL": "https://relto.app/developers/mcp",
+    "brandColor": "#10263C",
+    "logo": "./assets/icon.svg"
+  }
+}

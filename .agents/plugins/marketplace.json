@@ -1,0 +1,20 @@
+{
+  "name": "relto-tools",
+  "interface": {
+    "displayName": "RELTO developer tools"
+  },
+  "plugins": [
+    {
+      "name": "relto",
+      "source": {
+        "source": "local",
+        "path": "./plugins/relto"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

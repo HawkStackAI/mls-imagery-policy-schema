@@ -1,0 +1,12 @@
+{
+  "name": "relto",
+  "description": "Check MLS photo disclosure rules for virtual staging. Look up placement, original-photo requirements and cited policy records by board.",
+  "version": "1.0.0",
+  "author": {
+    "name": "HawkStack AI"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://relto.app/developers/mcp",
+  "privacyPolicyUrl": "https://relto.app/privacy",
+  "repository": "https://github.com/HawkStackAI/mls-imagery-policy-schema"
+}
