@@ -25,3 +25,5 @@ export async function lookup(board) {
   if (!response.ok) throw new Error('RELTO HTTP '+response.status)
   return parseLookup(await response.json())
 }
+
+export { planExport } from './export.mjs'
